@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Agenda Escolar</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+        h1 { color: #2c3e50; }
+        .tarjeta { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>📚 Mis Tareas Pendientes</h1>
+
+    {% for tarea in tareas %}
+        <div class="tarjeta">
+            <h3>{{ tarea.materia }}</h3>
+            <p>{{ tarea.descripcion }}</p>
+        </div>
+    {% empty %}
+        <p>¡Felicidades! No tienes tareas registradas todavía.</p>
+    {% endfor %}
+</body>
+</html>
